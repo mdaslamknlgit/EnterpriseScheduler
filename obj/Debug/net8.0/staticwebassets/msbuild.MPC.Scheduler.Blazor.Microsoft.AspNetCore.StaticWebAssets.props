@@ -1,0 +1,64 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\mpc-scheduler.css'))">
+      <SourceType>Package</SourceType>
+      <SourceId>MPC.Scheduler.Blazor</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/MPC.Scheduler.Blazor</BasePath>
+      <RelativePath>mpc-scheduler.css</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>ymao16xzpn</Fingerprint>
+      <Integrity>2pRzEHv/8IgZ5e5Sbgb8LiNZzAK9XAoHQexkK0PmJDo=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <FileLength>548</FileLength>
+      <LastWriteTime>Tue, 11 Aug 2026 10:44:07 GMT</LastWriteTime>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\mpc-scheduler.css'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\mpc-scheduler.js'))">
+      <SourceType>Package</SourceType>
+      <SourceId>MPC.Scheduler.Blazor</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/MPC.Scheduler.Blazor</BasePath>
+      <RelativePath>mpc-scheduler.js</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>jllhbvuq1u</Fingerprint>
+      <Integrity>l67v9iLgdCd0FZ/Mu31c0F5C3JwQ13Bfp328VmJOoOk=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <FileLength>616</FileLength>
+      <LastWriteTime>Tue, 11 Aug 2026 10:44:07 GMT</LastWriteTime>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\mpc-scheduler.js'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css'))">
+      <SourceType>Package</SourceType>
+      <SourceId>MPC.Scheduler.Blazor</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/MPC.Scheduler.Blazor</BasePath>
+      <RelativePath>MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>Reference</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName>ScopedCss</AssetTraitName>
+      <AssetTraitValue>ProjectBundle</AssetTraitValue>
+      <Fingerprint>6d04qrpha7</Fingerprint>
+      <Integrity>2lANRya9PqVbEK3A0qz/AJHcc0OYhdEWTMc1fY1eJK0=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <FileLength>6166</FileLength>
+      <LastWriteTime>Wed, 19 Aug 2026 07:14:05 GMT</LastWriteTime>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css'))</OriginalItemSpec>
+    </StaticWebAsset>
+  </ItemGroup>
+</Project>

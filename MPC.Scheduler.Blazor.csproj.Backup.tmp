@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MPC.Scheduler.Blazor</RootNamespace>
+    <AssemblyName>MPC.Scheduler.Blazor</AssemblyName>
+
+    <!-- NuGet packaging -->
+    <IsPackable>true</IsPackable>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>MPC.Scheduler.Blazor</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>MPC</Authors>
+    <Company>Marathon Petroleum</Company>
+    <Description>Reusable Blazor scheduler / cron recurrence dialog components and services.</Description>
+    <PackageTags>blazor;scheduler;cron;recurrence;telerik</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/Marathon-Petroleum-Enterprise/CommercialIntegrationPlatform-CoreCapabilities</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Cronos" Version="0.13.0" />
+    <PackageReference Include="NCrontab" Version="3.4.0" />
+    <PackageReference Include="Telerik.UI.for.Blazor" Version="5.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

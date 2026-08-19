@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Q7W3\\source\\repos\\CommercialIntegrationPlatform-CoreCapabilities\\CIPCoreCapabilities\\MPC.Scheduler.Blazor\\obj\\Release\\net8.0\\scopedcss\\projectbundle\\MPC.Scheduler.Blazor.bundle.scp.css",
+      "PackagePath": "staticwebassets\\MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.MPC.Scheduler.Blazor.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.MPC.Scheduler.Blazor.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.build.MPC.Scheduler.Blazor.props",
+      "PackagePath": "build\\MPC.Scheduler.Blazor.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.MPC.Scheduler.Blazor.props",
+      "PackagePath": "buildMultiTargeting\\MPC.Scheduler.Blazor.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildTransitive.MPC.Scheduler.Blazor.props",
+      "PackagePath": "buildTransitive\\MPC.Scheduler.Blazor.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

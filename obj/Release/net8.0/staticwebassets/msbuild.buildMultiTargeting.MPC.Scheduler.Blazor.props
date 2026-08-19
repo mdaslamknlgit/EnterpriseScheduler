@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\MPC.Scheduler.Blazor.props" />
+</Project>

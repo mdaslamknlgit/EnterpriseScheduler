@@ -1,0 +1,267 @@
+@using Telerik.SvgIcons
+@using MPC.Scheduler.Blazor.Models
+@namespace MPC.Scheduler.Blazor.Components
+@using Constant = MPC.Scheduler.Blazor.Constants.SchedulerConstants;
+<TelerikDialog @key="@RenderKey" @ref="DialogRef" Visible="@Visible"
+               VisibleChanged="@OnVisibleChanged"
+               Width="800px"
+               Class="recurrence-dialog"
+               Title="@DialogTitle">
+    <DialogContent>
+        <div class="enterprise-scheduler-dialog" style="font-size: 0.85em; line-height: 1.35;">
+            @if (!string.IsNullOrEmpty(_validationSummary))
+            {
+                <div style="margin-bottom:8px; padding:6px 10px; border:1px solid #d9534f; background:#fdecea;
+                                color:#d9534f; border-radius:4px; font-size:0.85em;">
+                    @_validationSummary
+                </div>
+            }
+            <!-- Cron Preview -->
+            <div class="cron-preview-row" style="display:grid; grid-template-columns:3fr 1fr; gap:10px;">
+                <CronHumanReadable Cron="@GeneratedCronExpression"
+                                   Mode="CronConversionMode.None"
+                                   Legend="Human Readable" />
+
+                <CronExpressionBox Cron="@GeneratedCronExpression"
+                                   Mode="CronConversionMode.None"
+                                   Legend="Cron (Local)" />
+            </div>           
+
+            <!-- Schedule Mode -->
+            <div class="section schedule-mode-section">
+                <div style="display:flex; flex-direction:row; align-items:flex-end; gap:24px; flex-wrap:wrap;">
+                    <div style="display:flex; flex-direction:column;">
+                        <label style="margin-bottom:4px;">Schedule Mode:</label>
+                        <TelerikDropDownList Data="@scheduleModeOptions"
+                                             TextField="Value"
+                                             ValueField="Key"
+                                             TValue="string"
+                                             TItem="KeyValuePair<string, string>"
+                                             Value="@Schedule.ScheduleMode"
+                                             ValueChanged="@(async (string value) => await OnScheduleModeChangedAsync(value))"
+                                             Width="250px" />
+                    </div>
+                    @if (IsEveryXMinutesMode)
+                    {
+                        <div style="display:flex; flex-direction:row; align-items:center; gap:8px; height:32px;">
+                            <label for="recurrence-minute-interval" style="margin:0; white-space:nowrap;">Every</label>
+                            <TelerikNumericTextBox Value="@Schedule.MinuteInterval"
+                                                   ValueChanged="@(async (int? value) => await OnMinutesIntervalChanged(value))"
+                                                   DebounceDelay="150"
+                                                   Width="90px"
+                                                   Class="@(string.IsNullOrEmpty(_minutesIntervalError) ? string.Empty : "day-of-month-invalid")" />
+                            <span style="margin:0; white-space:nowrap;">minute(s)</span>
+                            @if (!string.IsNullOrEmpty(_minutesIntervalError))
+                            {
+                                <span style="color:#d9534f; font-size:0.8em; white-space:nowrap;">@_minutesIntervalError</span>
+                            }
+                        </div>
+                    }
+                    else if (IsEveryXHoursMode)
+                    {
+                        <div style="display:flex; flex-direction:row; align-items:center; gap:8px; height:32px;">
+                            <label for="recurrence-hour-interval" style="margin:0; white-space:nowrap;">Every</label>
+                            <TelerikDropDownList Data="@hourIntervalOptions"
+                                                 Value="@(Schedule.HourInterval ?? 1)"
+                                                 ValueChanged="@(async (int value) => await OnHoursIntervalChanged(value))"
+                                                 TValue="int"
+                                                 TItem="int"
+                                                 Width="90px" />
+                            <span style="margin:0; white-space:nowrap;">hour(s)</span>
+                        </div>
+                    }
+                    else if (IsSingleTimeMode)
+                    {
+                        <div style="display:flex; flex-direction:column;">
+                            <label for="recurrence-start-time" style="margin-bottom:4px;">Start:</label>
+                            <TelerikTimePicker id="recurrence-start-time"
+                                               Value="@startTime"
+                                               ValueChanged="@(async (DateTime? value) => await OnStartTimeChanged(value))"
+                                               Format="HH:mm"
+                                               Width="150px" />
+                        </div>
+                    }
+                </div>
+                @if (IsMultipleTimesMode)
+                {
+                    <div class="row">
+                        <div class="col">
+                            <label>Execution Times:</label>
+                            <div @key="@RenderKey" class="execution-times-content">
+                                <div class="execution-times-content">
+                                    @for (int index = 0; index < Schedule.ExecutionTimes.Count; index++)
+                                    {
+                                        int currentIndex = index;
+
+                                        <div @key="@($"exec-{RenderKey}-{currentIndex}")" style="display:flex; gap:8px; margin-bottom:8px; align-items:center;">
+
+                                            <TelerikTimePicker Value="@Schedule.ExecutionTimes[currentIndex]"
+                                                               ValueChanged="@(async (DateTime? value) =>
+                                                            {
+                                                                if (value.HasValue)
+                                                                {
+                                                                    bool duplicate = Schedule.ExecutionTimes
+                                                                        .Where((t, i) => i != currentIndex)
+                                                                        .Any(t => t.Hour == value.Value.Hour && t.Minute == value.Value.Minute);
+                                                                    if (duplicate) { return; }
+
+                                                                    Schedule.ExecutionTimes[currentIndex] = value.Value;
+                                                                    NormalizeExecutionTimes();
+                                                                    GenerateCron();
+                                                                    RenderKey++;
+                                                                    await InvokeAsync(StateHasChanged);
+                                                                }
+                                                            })"
+                                                               Format="HH:mm"
+                                                               Width="130px"
+                                                               Class="compact-timepicker" />
+
+                                            @if (currentIndex == 0)
+                                            {
+                                                <TelerikButton Class="k-button k-button-solid k-button-solid-primary k-button-sm"
+                                                               Icon="@SvgIcon.Plus"
+                                                               Title="Add Time"
+                                                               OnClick="@AddExecutionTime"
+                                                               Enabled="@(Schedule.ExecutionTimes.Count < Constant.MAX_EXECUTION_TIMES)">
+                                                </TelerikButton>
+                                            }
+                                            else
+                                            {
+                                                <TelerikButton Class="k-button k-button-solid k-button-solid-error k-button-sm"
+                                                               Icon="@SvgIcon.X"
+                                                               Title="Remove"
+                                                               OnClick="@(() => RemoveExecutionTime(currentIndex))">
+                                                </TelerikButton>
+                                            }
+
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Day -->
+            <div class="section">
+                <h3 class="section-title">Day</h3>
+                <fieldset disabled="@(IsEveryXMinutesMode || IsEveryXHoursMode)"
+                          style="border:none; padding:0; margin:0; @((IsEveryXMinutesMode || IsEveryXHoursMode) ? "opacity:0.5; pointer-events:none;" : "")">
+
+                    <div class="day-mode-list" style="display:flex; flex-direction:column; gap:6px;">
+                        @foreach (var option in dayModeOptions)
+                        {
+                            var opt = option;
+                            var isSelected = Schedule.DayMode == opt.Key;
+                            <div class="day-mode-row">
+                                <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer;">
+                                    <input type="radio" name="dayMode"
+                                           value="@opt.Key"
+                                           checked="@isSelected"
+                                           @onchange="@(async () => await OnDayModeChangedAsync(opt.Key))" />
+                                    <span>@opt.Value</span>
+                                </label>
+
+                                @if (isSelected && opt.Key == Constant.DAY_MODE_SPECIFIC_WEEKDAYS)
+                                {
+                                    <fieldset class="days weekday-grid"
+                                              style="margin:8px 0 4px 26px; border:1px solid #e0e0e0; border-radius:6px; padding:10px 12px;
+                                                         display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:8px 12px;">
+                                        @foreach (var day in DaysOfWeek)
+                                        {
+                                            var currentDay = day;
+                                            <label style="display:flex; align-items:center; gap:6px; margin:0; white-space:nowrap; font-size:0.9em;">
+                                                <TelerikCheckBox Value="@currentDay.GetValue(days)"
+                                                                 ValueChanged="@(async (bool value) =>
+                                                                                                                             {
+                                                                                                                                 currentDay.SetValue(days, value);
+                                                                                                                                 await OnWeekDayChanged();
+                                                                                                                             })" />
+                                                <span>@currentDay.Name</span>
+                                            </label>
+                                        }
+                                    </fieldset>
+                                    @if (!string.IsNullOrEmpty(_weekdaysError))
+                                    {
+                                        <div style="color:#d9534f; font-size:0.8em; margin:4px 0 0 26px;">@_weekdaysError</div>
+                                    }
+                                }
+                                else if (isSelected && opt.Key == Constant.DAY_MODE_SPECIFIC_DAY_OF_MONTH)
+                                {
+                                    <div style="margin:8px 0 4px 26px; display:flex; align-items:center; gap:8px;">
+                                        <label style="margin:0;">Day of month:</label>
+                                        <TelerikNumericTextBox Value="@Schedule.DayOfMonth"
+                                                               ValueChanged="@(async (int? value) => await OnDayOfMonthValueChanged(value))"
+                                                               DebounceDelay="300"
+                                                               Width="90px"
+                                                               Class="@(string.IsNullOrEmpty(_dayOfMonthError) ? string.Empty : "day-of-month-invalid")" />
+                                        @if (!string.IsNullOrEmpty(_dayOfMonthError))
+                                        {
+                                            <span style="color:#d9534f; font-size:0.8em;">@_dayOfMonthError</span>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Month -->
+            <div class="section">
+                <h3 class="section-title">Month</h3>
+                <fieldset disabled="@(IsEveryXMinutesMode || IsEveryXHoursMode)"
+                          style="border:none; padding:0; margin:0; @((IsEveryXMinutesMode || IsEveryXHoursMode) ? "opacity:0.5; pointer-events:none;" : "")">
+
+                    <div class="month-mode-list" style="display:flex; flex-direction:column; gap:6px;">
+                        @foreach (var option in monthModeOptions)
+                        {
+                            var opt = option;
+                            var isSelected = Schedule.MonthMode == opt.Key;
+                            <div class="month-mode-row">
+                                <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer;">
+                                    <input type="radio" name="monthMode"
+                                           value="@opt.Key"
+                                           checked="@isSelected"
+                                           @onchange="@(async () => await OnMonthModeChangedAsync(opt.Key))" />
+                                    <span>@opt.Value</span>
+                                </label>
+
+                                @if (isSelected && opt.Key == Constant.MONTH_MODE_SPECIFIC_MONTHS)
+                                {
+                                    <fieldset class="months month-grid"
+                                              style="margin:8px 0 4px 26px; border:1px solid #e0e0e0; border-radius:6px; padding:10px 12px;
+                                                         display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px 12px;">
+                                        @foreach (var m in MonthsOfYear)
+                                        {
+                                            var current = m;
+                                            <label style="display:flex; align-items:center; gap:6px; margin:0; white-space:nowrap; font-size:0.9em;">
+                                                <TelerikCheckBox Value="@IsMonthSelected(current.Number)"
+                                                                 ValueChanged="@(async (bool value) => await OnMonthToggled(current.Number, value))" />
+                                                <span>@current.Name</span>
+                                            </label>
+                                        }
+                                    </fieldset>
+                                    @if (!string.IsNullOrEmpty(_monthsError))
+                                    {
+                                        <div style="color:#d9534f; font-size:0.8em; margin:4px 0 0 26px;">@_monthsError</div>
+                                    }
+                                }
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </DialogContent>
+
+    <DialogButtons>
+        <TelerikButton ThemeColor="@ThemeConstants.Button.ThemeColor.Primary"
+                       OnClick="@OnOk">
+            Set
+        </TelerikButton>
+        <TelerikButton OnClick="@OnCancel">Cancel</TelerikButton>
+    </DialogButtons>
+
+</TelerikDialog>

@@ -1,0 +1,37 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows,browser
+build_property.RootNamespace = MPC.Scheduler.Blazor
+build_property.RootNamespace = MPC.Scheduler.Blazor
+build_property.ProjectDir = C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Q7W3/source/repos/CommercialIntegrationPlatform-CoreCapabilities/CIPCoreCapabilities/MPC.Scheduler.Blazor/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Q7W3/source/repos/CommercialIntegrationPlatform-CoreCapabilities/CIPCoreCapabilities/MPC.Scheduler.Blazor/Components/CronExpressionBox.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xDcm9uRXhwcmVzc2lvbkJveC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-ew9295jz8x
+
+[C:/Users/Q7W3/source/repos/CommercialIntegrationPlatform-CoreCapabilities/CIPCoreCapabilities/MPC.Scheduler.Blazor/Components/CronHumanReadable.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xDcm9uSHVtYW5SZWFkYWJsZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-vs7b9eq1ws
+
+[C:/Users/Q7W3/source/repos/CommercialIntegrationPlatform-CoreCapabilities/CIPCoreCapabilities/MPC.Scheduler.Blazor/Components/EnterpriseSchedulerDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xFbnRlcnByaXNlU2NoZWR1bGVyRGlhbG9nLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-tcbobu361d

@@ -1,0 +1,11 @@
+@namespace MPC.Scheduler.Blazor.Components
+
+<fieldset class="cron-box">
+    <legend>@Legend</legend>
+    <div class="cron-box-content">
+        @if (!string.IsNullOrWhiteSpace(_description))
+        {
+            <span class="cron-box-desc">@_description</span>
+        }
+    </div>
+</fieldset>

@@ -1,0 +1,32 @@
+.cron-box {
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    background: #fafbfc;
+}
+
+.cron-box > legend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475467;
+    padding: 0 6px;
+}
+
+.cron-box-content {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+.cron-box-value {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9rem;
+    color: #101828;
+}
+
+.cron-box-desc {
+    color: #344054;
+    font-size: 0.9rem;
+}
+

@@ -1,0 +1,40 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/MPC.Scheduler.Blazor/mpc-scheduler.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\mpc-scheduler.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-2pRzEHv/8IgZ5e5Sbgb8LiNZzAK9XAoHQexkK0PmJDo="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"548"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00222pRzEHv/8IgZ5e5Sbgb8LiNZzAK9XAoHQexkK0PmJDo=\u0022"},{"Name":"Last-Modified","Value":"Tue, 11 Aug 2026 10:44:07 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MPC.Scheduler.Blazor/mpc-scheduler.jllhbvuq1u.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\mpc-scheduler.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"jllhbvuq1u"},{"Name":"integrity","Value":"sha256-l67v9iLgdCd0FZ/Mu31c0F5C3JwQ13Bfp328VmJOoOk="},{"Name":"label","Value":"_content/MPC.Scheduler.Blazor/mpc-scheduler.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"616"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022l67v9iLgdCd0FZ/Mu31c0F5C3JwQ13Bfp328VmJOoOk=\u0022"},{"Name":"Last-Modified","Value":"Tue, 11 Aug 2026 10:44:07 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MPC.Scheduler.Blazor/mpc-scheduler.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\mpc-scheduler.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-l67v9iLgdCd0FZ/Mu31c0F5C3JwQ13Bfp328VmJOoOk="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"616"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022l67v9iLgdCd0FZ/Mu31c0F5C3JwQ13Bfp328VmJOoOk=\u0022"},{"Name":"Last-Modified","Value":"Tue, 11 Aug 2026 10:44:07 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MPC.Scheduler.Blazor/mpc-scheduler.ymao16xzpn.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\mpc-scheduler.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"ymao16xzpn"},{"Name":"integrity","Value":"sha256-2pRzEHv/8IgZ5e5Sbgb8LiNZzAK9XAoHQexkK0PmJDo="},{"Name":"label","Value":"_content/MPC.Scheduler.Blazor/mpc-scheduler.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"548"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00222pRzEHv/8IgZ5e5Sbgb8LiNZzAK9XAoHQexkK0PmJDo=\u0022"},{"Name":"Last-Modified","Value":"Tue, 11 Aug 2026 10:44:07 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MPC.Scheduler.Blazor/MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"6d04qrpha7"},{"Name":"integrity","Value":"sha256-2lANRya9PqVbEK3A0qz/AJHcc0OYhdEWTMc1fY1eJK0="},{"Name":"label","Value":"_content/MPC.Scheduler.Blazor/MPC.Scheduler.Blazor.bundle.scp.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"6166"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00222lANRya9PqVbEK3A0qz/AJHcc0OYhdEWTMc1fY1eJK0=\u0022"},{"Name":"Last-Modified","Value":"Wed, 19 Aug 2026 07:14:05 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MPC.Scheduler.Blazor/MPC.Scheduler.Blazor.bundle.scp.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-2lANRya9PqVbEK3A0qz/AJHcc0OYhdEWTMc1fY1eJK0="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"6166"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00222lANRya9PqVbEK3A0qz/AJHcc0OYhdEWTMc1fY1eJK0=\u0022"},{"Name":"Last-Modified","Value":"Wed, 19 Aug 2026 07:14:05 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

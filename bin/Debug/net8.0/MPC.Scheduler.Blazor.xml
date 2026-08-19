@@ -1,0 +1,392 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MPC.Scheduler.Blazor</name>
+    </assembly>
+    <members>
+        <member name="T:MPC.Scheduler.Blazor.Components.BrowserTimeZoneInitializer">
+            <summary>
+            Renders nothing. On first render it calls JS interop to capture the
+            browser's UTC offset and IANA timezone id, then populates
+            <see cref="T:MPC.Scheduler.Blazor.Services.BrowserTimeZoneContext"/> for the current circuit. Place a
+            single instance in a top-level layout (e.g. <c>MainLayout.razor</c>).
+            </summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Components.BrowserTimeZoneInitializer.OnAfterRenderAsync(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Components.CronExpressionBox">
+            <summary>
+            Displays a cron expression, optionally converting between UTC and the
+            current user's browser-local time via <see cref="T:MPC.Scheduler.Blazor.Services.ICronTimeZoneService"/>
+            before rendering.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.CronExpressionBox.Cron">
+            <summary>Input cron expression.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.CronExpressionBox.Mode">
+            <summary>Conversion direction to apply before rendering.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.CronExpressionBox.Legend">
+            <summary>Fieldset legend text.</summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Components.CronExpressionBox.OnParametersSetAsync">
+            <inheritdoc />
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Components.CronHumanReadable">
+            <summary>
+            Displays a human-readable description of a cron expression, optionally
+            converting between UTC and browser-local time (via
+            <see cref="T:MPC.Scheduler.Blazor.Services.ICronTimeZoneService"/>) before generating the description.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.CronHumanReadable.Cron">
+            <summary>Cron expression to describe.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.CronHumanReadable.Mode">
+            <summary>Conversion direction to apply before describing. Defaults to UTC ? Local.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.CronHumanReadable.Legend">
+            <summary>Fieldset legend text.</summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Components.CronHumanReadable.OnParametersSetAsync">
+            <inheritdoc />
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog">
+            <summary>
+            Dialog component for configuring enterprise scheduling patterns.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.Visible">
+            <summary>Controls the visibility of the dialog.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.VisibleChanged">
+            <summary>Event callback invoked when the dialog visibility changes.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.ExistingCron">
+            <summary>Existing cron expression to load when dialog opens.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.ContextId">
+            <summary>Consumer-defined context identifier (e.g. entity id being scheduled).</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.DisplayName">
+            <summary>Consumer-defined display name shown in the dialog title.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.OnOkClicked">
+            <summary>Event callback invoked when OK is clicked with the recurrence schedule.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.GeneratedCronExpression">
+            <summary>Gets the currently generated cron expression.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.StoredCronUtc">
+            <summary>UTC-equivalent of the currently authored cron, for display only.</summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.OnParametersSet">
+            <inheritdoc />
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.GetCronExpression">
+            <summary>Converts the current recurrence schedule to a cron expression.</summary>
+            <returns>Cron expression string.</returns>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Components.EnterpriseSchedulerDialog.RenderKey">
+            <summary>Increment to force a component re-render.</summary>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Extensions.ServiceCollectionExtensions">
+            <summary>
+            DI extension methods for registering the Enterprise Scheduler services.
+            </summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Extensions.ServiceCollectionExtensions.AddEnterpriseScheduler(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Registers Enterprise Scheduler services and components with the DI container.
+            </summary>
+            <param name="services">The service collection.</param>
+            <returns>The same <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> for chaining.</returns>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Models.CronConversionMode">
+            <summary>
+            Direction to apply when a cron display component receives an input expression.
+            </summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.CronConversionMode.None">
+            <summary>Do not convert; display the cron expression as-is.</summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.CronConversionMode.UtcToLocal">
+            <summary>Convert stored UTC cron to browser-local time for display.</summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.CronConversionMode.LocalToUtc">
+            <summary>Convert browser-local cron to UTC (e.g. before persisting).</summary>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Models.DaySelection">
+            <summary>
+            Represents day-of-week selections for weekly recurrence patterns.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.DaySelection.Sunday">
+            <summary>Gets or sets whether Sunday is selected.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.DaySelection.Monday">
+            <summary>Gets or sets whether Monday is selected.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.DaySelection.Tuesday">
+            <summary>Gets or sets whether Tuesday is selected.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.DaySelection.Wednesday">
+            <summary>Gets or sets whether Wednesday is selected.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.DaySelection.Thursday">
+            <summary>Gets or sets whether Thursday is selected.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.DaySelection.Friday">
+            <summary>Gets or sets whether Friday is selected.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.DaySelection.Saturday">
+            <summary>Gets or sets whether Saturday is selected.</summary>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Models.RecurrenceSchedule">
+            <summary>
+            Represents a recurrence schedule authored by the user. Consumed by
+            <see cref="T:MPC.Scheduler.Blazor.Services.CronParserService"/> to produce a cron expression
+            and reconstructed from a cron expression when editing.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.ContextId">
+            <summary>
+            Optional consumer-defined context identifier (e.g. the entity id the
+            schedule belongs to). Renamed from the former CIP-specific "InterfaceId"
+            to avoid leaking domain naming.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.Tag">
+            <summary>Optional consumer-supplied tag payload for round-tripping arbitrary data.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.StartTime">
+            <summary>Gets or sets the start time-of-day for the schedule.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.Frequency">
+            <summary>Gets or sets the display frequency label.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.Pattern">
+            <summary>Gets or sets the recurrence pattern (Daily, Weekly, Monthly, Yearly).</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.Interval">
+            <summary>Gets or sets the interval associated with the pattern.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.DayOfMonth">
+            <summary>Gets or sets the day of month (1-31) used when applicable.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.Month">
+            <summary>Gets or sets the month number (1-12) used when applicable.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.Days">
+            <summary>Gets or sets the selected weekday names.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.StartDate">
+            <summary>Gets or sets the recurrence start date.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.EndType">
+            <summary>Gets or sets the end-type discriminator.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.EndDate">
+            <summary>Gets or sets the end date when <see cref="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.EndType"/> is "EndBy".</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.Occurrences">
+            <summary>Gets or sets the number of occurrences when <see cref="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.EndType"/> is "EndAfter".</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.ExecutionTimes">
+            <summary>Gets or sets the list of execution times (Multiple Times mode).</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.CronExpression">
+            <summary>Gets or sets the generated cron expression for this schedule.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.ScheduleMode">
+            <summary>Gets or sets the schedule mode discriminator.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.Hours">
+            <summary>Gets or sets a list of specific hours.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.StartHour">
+            <summary>Gets or sets the start hour for hour-range modes.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.EndHour">
+            <summary>Gets or sets the end hour for hour-range modes.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.MinuteInterval">
+            <summary>Gets or sets the minute interval for "Every X Minutes" mode.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.HourInterval">
+            <summary>Gets or sets the hour interval for "Every X Hours" mode.</summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.DayMode">
+            <summary>
+            "EveryDay", "SpecificWeekdays" or "SpecificDayOfMonth".
+            Drives the day/dayOfWeek fields of the generated cron.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.MonthMode">
+            <summary>
+            "EveryMonth" or "SpecificMonths". Drives the month field of the generated cron.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.SelectedMonths">
+            <summary>Gets or sets the 1..12 selected months when <see cref="P:MPC.Scheduler.Blazor.Models.RecurrenceSchedule.MonthMode"/> = "SpecificMonths".</summary>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Models.RecurrencePattern">
+            <summary>Standard recurrence patterns.</summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.RecurrencePattern.Daily">
+            <summary>Daily.</summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.RecurrencePattern.Weekly">
+            <summary>Weekly.</summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.RecurrencePattern.Monthly">
+            <summary>Monthly.</summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.RecurrencePattern.Yearly">
+            <summary>Yearly.</summary>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Models.RecurrenceRangeType">
+            <summary>End-of-range strategy for a recurrence.</summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.RecurrenceRangeType.NoEndDate">
+            <summary>No end date.</summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.RecurrenceRangeType.EndByDate">
+            <summary>Ends by a specific date.</summary>
+        </member>
+        <member name="F:MPC.Scheduler.Blazor.Models.RecurrenceRangeType.EndAfterOccurrences">
+            <summary>Ends after a set number of occurrences.</summary>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Services.BrowserTimeZoneContext">
+            <summary>
+            Scoped, per-circuit holder for the current user's browser timezone offset
+            (positive-East, in minutes). Populated once from JS interop at page init
+            and read by <see cref="T:MPC.Scheduler.Blazor.Services.CronTimeZoneService"/> whenever a cron expression
+            is shifted between local and UTC.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Services.BrowserTimeZoneContext.OffsetMinutes">
+            <summary>
+            Browser UTC offset in minutes (positive-East, i.e. IST = 330, CST = -360).
+            Null until <see cref="M:MPC.Scheduler.Blazor.Services.BrowserTimeZoneContext.Set(System.Int32,System.String)"/> is called for the first time.
+            </summary>
+        </member>
+        <member name="P:MPC.Scheduler.Blazor.Services.BrowserTimeZoneContext.TimeZoneId">
+            <summary>Optional IANA timezone name (e.g. "America/Chicago"). Diagnostic only.</summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.BrowserTimeZoneContext.Set(System.Int32,System.String)">
+            <summary>Sets the browser offset and optional IANA timezone identifier.</summary>
+            <param name="offsetMinutes">Positive-East UTC offset in minutes.</param>
+            <param name="timeZoneId">Optional IANA timezone identifier.</param>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.BrowserTimeZoneContext.GetOffsetOrZero">
+            <summary>
+            Returns the stored offset, or 0 (UTC = no shift) when the context has
+            not yet been initialized. Keeps the shift a safe no-op during
+            server prerender before JS interop has run.
+            </summary>
+            <returns>The offset in minutes, or zero if not initialized.</returns>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Services.CronExpressionService">
+            <summary>
+            Default <see cref="T:MPC.Scheduler.Blazor.Services.ICronExpressionService"/> implementation that supports
+            both 5- and 6-field cron expressions (Azure style with seconds).
+            </summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.CronExpressionService.GetCronDescriptionByHumanReadable(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.CronExpressionService.GetNextOccurrence(System.String,System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.CronExpressionService.GetNextOccurrences(System.String,System.Int32,System.String)">
+            <inheritdoc />
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Services.CronParserService">
+            <summary>
+            Service for parsing and converting cron expressions to <see cref="T:MPC.Scheduler.Blazor.Models.RecurrenceSchedule"/>
+            instances and vice versa.
+            </summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.CronParserService.#ctor(Microsoft.Extensions.Logging.ILogger{MPC.Scheduler.Blazor.Services.CronParserService})">
+            <summary>Initializes a new instance of <see cref="T:MPC.Scheduler.Blazor.Services.CronParserService"/>.</summary>
+            <param name="logger">Logger.</param>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.CronParserService.ParseCronToSchedule(System.String)">
+            <summary>Parses a cron expression and converts it to a <see cref="T:MPC.Scheduler.Blazor.Models.RecurrenceSchedule"/>.</summary>
+            <param name="cronExpression">The cron expression to parse (5 or 6 fields).</param>
+            <returns>Populated schedule, or <c>null</c> on failure.</returns>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.CronParserService.ConvertScheduleToCron(MPC.Scheduler.Blazor.Models.RecurrenceSchedule)">
+            <summary>Converts a <see cref="T:MPC.Scheduler.Blazor.Models.RecurrenceSchedule"/> to a cron expression.</summary>
+            <param name="schedule">The schedule to convert.</param>
+            <returns>A 6-field cron expression.</returns>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Services.CronTimeZoneService">
+            <summary>
+            Default <see cref="T:MPC.Scheduler.Blazor.Services.ICronTimeZoneService"/> implementation that shifts
+            cron expressions using the current browser offset (from
+            <see cref="T:MPC.Scheduler.Blazor.Services.BrowserTimeZoneContext"/>), falling back to the configured
+            browser offset has been provided (e.g., server prerender).
+            </summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.CronTimeZoneService.#ctor(Microsoft.Extensions.Logging.ILogger{MPC.Scheduler.Blazor.Services.CronTimeZoneService},MPC.Scheduler.Blazor.Services.BrowserTimeZoneContext)">
+            <summary>Initializes a new instance of <see cref="T:MPC.Scheduler.Blazor.Services.CronTimeZoneService"/>.</summary>
+            <param name="logger">Logger.</param>
+            <param name="browserTz">Per-circuit browser timezone context.</param>
+            <param name="options">Enterprise scheduler options.</param>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.CronTimeZoneService.ConvertLocalCronToUtcAsync(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.CronTimeZoneService.ConvertUtcCronToLocalAsync(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Services.ICronExpressionService">
+            <summary>
+            Provides human-readable descriptions and next-occurrence calculations for cron expressions.
+            </summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.ICronExpressionService.GetCronDescriptionByHumanReadable(System.String)">
+            <summary>Returns a human-readable description of a cron expression.</summary>
+            <param name="cronExpression">The cron expression to describe.</param>
+            <returns>A human-readable description, or an error message if the input is invalid.</returns>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.ICronExpressionService.GetNextOccurrence(System.String,System.String)">
+            <summary>Returns the next occurrence of the given cron expression in the specified IANA timezone.</summary>
+            <param name="cronExpression">The cron expression.</param>
+            <param name="ianaTimezone">IANA timezone identifier (e.g. "America/New_York").</param>
+            <returns>Formatted next occurrence timestamp, or an empty string on failure.</returns>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.ICronExpressionService.GetNextOccurrences(System.String,System.Int32,System.String)">
+            <summary>
+            Returns the next <paramref name="count"/> occurrences of the given cron expression
+            as <see cref="T:System.DateTimeOffset"/> values in the specified IANA timezone. Returns an
+            empty list on failure.
+            </summary>
+            <param name="cronExpression">The cron expression.</param>
+            <param name="count">Number of occurrences to return.</param>
+            <param name="ianaTimezone">IANA timezone identifier (e.g. "America/New_York").</param>
+        </member>
+        <member name="T:MPC.Scheduler.Blazor.Services.ICronTimeZoneService">
+            <summary>
+            Converts cron expressions between the current user's browser local time
+            zone (used for display/editing) and UTC (the persisted format consumed by
+            server-side timer triggers). DST is intentionally ignored so the cron
+            literal is stable year-round.
+            </summary>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.ICronTimeZoneService.ConvertLocalCronToUtcAsync(System.String)">
+            <summary>Shifts a cron expression from browser-local to UTC. Called on save.</summary>
+            <param name="cron">Cron expression in browser-local time.</param>
+            <returns>Cron expression in UTC.</returns>
+        </member>
+        <member name="M:MPC.Scheduler.Blazor.Services.ICronTimeZoneService.ConvertUtcCronToLocalAsync(System.String)">
+            <summary>Shifts a cron expression from UTC to browser-local. Called on load/display.</summary>
+            <param name="cron">Cron expression in UTC.</param>
+            <returns>Cron expression in browser-local time.</returns>
+        </member>
+    </members>
+</doc>

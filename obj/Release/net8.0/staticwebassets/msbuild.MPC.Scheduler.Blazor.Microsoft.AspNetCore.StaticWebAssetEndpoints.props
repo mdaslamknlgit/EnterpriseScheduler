@@ -1,0 +1,16 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/MPC.Scheduler.Blazor/MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"6d04qrpha7"},{"Name":"integrity","Value":"sha256-2lANRya9PqVbEK3A0qz/AJHcc0OYhdEWTMc1fY1eJK0="},{"Name":"label","Value":"_content/MPC.Scheduler.Blazor/MPC.Scheduler.Blazor.bundle.scp.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"6166"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00222lANRya9PqVbEK3A0qz/AJHcc0OYhdEWTMc1fY1eJK0=\u0022"},{"Name":"Last-Modified","Value":"Tue, 04 Aug 2026 13:02:53 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MPC.Scheduler.Blazor/MPC.Scheduler.Blazor.bundle.scp.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-2lANRya9PqVbEK3A0qz/AJHcc0OYhdEWTMc1fY1eJK0="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"6166"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00222lANRya9PqVbEK3A0qz/AJHcc0OYhdEWTMc1fY1eJK0=\u0022"},{"Name":"Last-Modified","Value":"Tue, 04 Aug 2026 13:02:53 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

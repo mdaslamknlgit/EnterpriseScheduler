@@ -1,0 +1,198 @@
+[b-tcbobu361d] .recurrence-dialog .k-dialog-content {
+    overflow-y: hidden !important;
+    overflow-x: hidden !important;
+}
+
+.section[b-tcbobu361d] {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    background: #fafafa;
+}
+
+.section-title[b-tcbobu361d] {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.section-box[b-tcbobu361d] {
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+}
+
+    .section-box legend[b-tcbobu361d] {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 0 6px;
+    }
+
+.field-label[b-tcbobu361d] {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.cron-preview[b-tcbobu361d] {
+    background-color: #f5f5f5;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-family: Consolas;
+    font-size: 12px;
+}
+
+.row[b-tcbobu361d] {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+}
+
+.col[b-tcbobu361d] {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+    .col label[b-tcbobu361d] {
+        font-weight: 500;
+        font-size: 12px;
+        color: #555;
+    }
+
+.col-left[b-tcbobu361d] {
+    flex: 0 0 150px;
+}
+
+.col-right[b-tcbobu361d] {
+    flex: 1;
+}
+
+.days[b-tcbobu361d] {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    row-gap: 6px;
+    margin-top: 10px;
+    border: none;
+    padding: 0;
+}
+
+    .days legend[b-tcbobu361d] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+    }
+
+    .days label[b-tcbobu361d] {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        white-space: nowrap;
+        min-width: 90px;
+    }
+
+.mt-2[b-tcbobu361d] {
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .row[b-tcbobu361d] {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .col-left[b-tcbobu361d],
+    .col-right[b-tcbobu361d] {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
+/* Compact execution times styling */
+[b-tcbobu361d] .compact-timepicker {
+    font-size: 0.8em;
+}
+
+    [b-tcbobu361d] .compact-timepicker .k-input-inner {
+        padding: 3px 6px;
+        font-size: 0.8em;
+        height: 28px;
+    }
+
+    [b-tcbobu361d] .compact-timepicker .k-input-button {
+        padding: 3px 6px;
+    }
+
+[b-tcbobu361d] .k-button-sm {
+    padding: 3px 10px;
+    font-size: 0.8em;
+    min-width: 70px;
+    height: 28px;
+}
+
+.execution-times-scroll[b-tcbobu361d] {
+    max-height: 120px;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    margin-top: 8px;
+}
+
+.execution-times-content[b-tcbobu361d] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 4px;
+    width: calc(100% - 12px);
+}
+
+.execution-times-content > div[b-tcbobu361d] {
+    margin-bottom: 0 !important;
+}
+
+[b-tcbobu361d] .day-of-month-invalid,
+[b-tcbobu361d] .day-of-month-invalid .k-input,
+[b-tcbobu361d] .day-of-month-invalid .k-input-inner {
+    border-color: #d9534f !important;
+}
+
+[b-tcbobu361d] .day-of-month-invalid:focus-within,
+[b-tcbobu361d] .day-of-month-invalid .k-input:focus-within {
+    border-color: #d9534f !important;
+    box-shadow: 0 0 0 2px rgba(217, 83, 79, 0.25);
+}
+
+[b-tcbobu361d] .recurrence-dialog .k-window-content,
+[b-tcbobu361d] .recurrence-dialog .k-dialog-content {
+    padding-bottom: 8px !important;
+}
+.schedule-mode-section[b-tcbobu361d] {
+    margin-top: 12px;
+}
+.section:last-child[b-tcbobu361d] {
+    margin-bottom: 0;
+}
+
+[b-tcbobu361d] .recurrence-dialog .k-window-content,
+[b-tcbobu361d] .recurrence-dialog .k-dialog-content {
+    padding-bottom: 4px !important;
+}
+
+[b-tcbobu361d] .recurrence-dialog .k-actions,
+[b-tcbobu361d] .recurrence-dialog .k-dialog-buttongroup {
+    padding-top: 6px !important;
+    margin-top: 0 !important;
+}

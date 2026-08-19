@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>MPC.Scheduler.Blazor</id>
+    <version>1.0.0-preview1</version>
+    <authors>MPC</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <readme>README.md</readme>
+    <description>Reusable Blazor scheduler / cron recurrence dialog components and services, including EnterpriseSchedulerDialog with human-readable and timezone-aware cron preview.</description>
+    <tags>blazor scheduler cron recurrence telerik timezone</tags>
+    <repository type="git" url="https://github.com/Marathon-Petroleum-Enterprise/CommercialIntegrationPlatform-CoreCapabilities" branch="refs/heads/features/517338-create-enterprise-scheduler-nuget-package" commit="92e663d6d97d1926d7ba4181ae3819ff65f3b249" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="Cronos" version="0.13.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Components.Web" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Abstractions" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Options" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Options.ConfigurationExtensions" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="NCrontab" version="3.4.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkReferences>
+      <group targetFramework="net8.0">
+        <frameworkReference name="Microsoft.AspNetCore.App" />
+      </group>
+    </frameworkReferences>
+  </metadata>
+  <files>
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\bin\Debug\net8.0\MPC.Scheduler.Blazor.dll" target="lib\net8.0\MPC.Scheduler.Blazor.dll" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\bin\Debug\net8.0\MPC.Scheduler.Blazor.xml" target="lib\net8.0\MPC.Scheduler.Blazor.xml" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\obj\Debug\net8.0\scopedcss\projectbundle\MPC.Scheduler.Blazor.bundle.scp.css" target="staticwebassets\MPC.Scheduler.Blazor.6d04qrpha7.bundle.scp.css" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\wwwroot\mpc-scheduler.css" target="staticwebassets\mpc-scheduler.css" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\wwwroot\mpc-scheduler.js" target="staticwebassets\mpc-scheduler.js" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\obj\Debug\net8.0\staticwebassets\msbuild.MPC.Scheduler.Blazor.Microsoft.AspNetCore.StaticWebAssetEndpoints.props" target="build\Microsoft.AspNetCore.StaticWebAssetEndpoints.props" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\obj\Debug\net8.0\staticwebassets\msbuild.MPC.Scheduler.Blazor.Microsoft.AspNetCore.StaticWebAssets.props" target="build\Microsoft.AspNetCore.StaticWebAssets.props" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\obj\Debug\net8.0\staticwebassets\msbuild.build.MPC.Scheduler.Blazor.props" target="build\MPC.Scheduler.Blazor.props" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.MPC.Scheduler.Blazor.props" target="buildMultiTargeting\MPC.Scheduler.Blazor.props" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.MPC.Scheduler.Blazor.props" target="buildTransitive\MPC.Scheduler.Blazor.props" />
+    <file src="C:\Users\Q7W3\source\repos\CommercialIntegrationPlatform-CoreCapabilities\CIPCoreCapabilities\MPC.Scheduler.Blazor\README.md" target="\README.md" />
+  </files>
+</package>
